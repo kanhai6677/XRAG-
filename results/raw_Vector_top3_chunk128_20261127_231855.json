@@ -1,0 +1,1698 @@
+{
+  "meta": {
+    "corpus": "raw",
+    "skip_doc_ids": [],
+    "dataset": "hotpot_qa",
+    "dataset_path": "examples/generated_qa.json",
+    "retriever": "Vector",
+    "top_k": 3,
+    "chunk_size": 128,
+    "chunk_overlap": 20,
+    "split_type": "sentence",
+    "embeddings": "text-embedding-v3",
+    "corpus_docs": 24,
+    "corpus_chunks": 232,
+    "metrics": [
+      "F1",
+      "em",
+      "mrr",
+      "hit1",
+      "hit10",
+      "MAP",
+      "NDCG",
+      "DCG",
+      "IDCG"
+    ],
+    "created_at": "2026-11-27T23:18:55",
+    "summary": {
+      "n": 72,
+      "F1": 0.6064814814814814,
+      "em": 0.0,
+      "mrr": 0.8148148148148149,
+      "hit1": 0.6944444444444444,
+      "hit10": 0.9583333333333334,
+      "MAP": 0.8148148148148149,
+      "NDCG": 0.8471405159137105,
+      "DCG": 1.096220730654773,
+      "IDCG": 1.2136174247023892
+    }
+  },
+  "rows": [
+    {
+      "question": "How does the two-step reasoning process address negative refusal?",
+      "retrieved_ids": [
+        17,
+        16,
+        17
+      ],
+      "golden_ids": [
+        16
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 0.5,
+        "hit1": 0.0,
+        "hit10": 1.0,
+        "MAP": 0.5,
+        "NDCG": 0.6309297535714575,
+        "DCG": 0.6309297535714575,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What are some challenges faced by RAG systems?",
+      "retrieved_ids": [
+        6,
+        2,
+        1
+      ],
+      "golden_ids": [
+        6
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What is the primary objective of the XRAG framework?",
+      "retrieved_ids": [
+        11,
+        1,
+        3
+      ],
+      "golden_ids": [
+        3
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 0.3333333333333333,
+        "hit1": 0.0,
+        "hit10": 1.0,
+        "MAP": 0.3333333333333333,
+        "NDCG": 0.5,
+        "DCG": 0.5,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "How do the context lengths vary across the HotpotQA, DropQA, and NaturalQA datasets?",
+      "retrieved_ids": [
+        20,
+        20,
+        20
+      ],
+      "golden_ids": [
+        20
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 1.0,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 2.1309297535714578,
+        "IDCG": 2.1309297535714578
+      }
+    },
+    {
+      "question": "How can the order of document segments affect the RAG system's output?",
+      "retrieved_ids": [
+        6,
+        1,
+        8
+      ],
+      "golden_ids": [
+        6
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "Which model version is used as the retriever in the experimental setup, and why?",
+      "retrieved_ids": [
+        8,
+        15,
+        16
+      ],
+      "golden_ids": [
+        8
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What are the three categories of evaluation metrics mentioned in the text?",
+      "retrieved_ids": [
+        5,
+        5,
+        17
+      ],
+      "golden_ids": [
+        5
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.6309297535714575,
+        "IDCG": 1.6309297535714575
+      }
+    },
+    {
+      "question": "How does the CogR performance of CoVe compare between standard and few-shot settings?",
+      "retrieved_ids": [
+        14,
+        15,
+        14
+      ],
+      "golden_ids": [
+        14
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 0.9197207891481876,
+        "DCG": 1.5,
+        "IDCG": 1.6309297535714575
+      }
+    },
+    {
+      "question": "What sampling method was applied instead of evaluating the entire test set?",
+      "retrieved_ids": [
+        20,
+        8,
+        17
+      ],
+      "golden_ids": [
+        20
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What potential future developments are mentioned for the toolkit?",
+      "retrieved_ids": [
+        11,
+        2,
+        10
+      ],
+      "golden_ids": [
+        11
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "How does the XRAG framework address the failure points in RAG systems?",
+      "retrieved_ids": [
+        2,
+        3,
+        11
+      ],
+      "golden_ids": [
+        3
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 0.5,
+        "hit1": 0.0,
+        "hit10": 1.0,
+        "MAP": 0.5,
+        "NDCG": 0.6309297535714575,
+        "DCG": 0.6309297535714575,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What is the purpose of the interactive configuration tool in XRAG's Web UI?",
+      "retrieved_ids": [
+        23,
+        22,
+        23
+      ],
+      "golden_ids": [
+        22
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 0.5,
+        "hit1": 0.0,
+        "hit10": 1.0,
+        "MAP": 0.5,
+        "NDCG": 0.6309297535714575,
+        "DCG": 0.6309297535714575,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What is the purpose of XRAG’s front-end interface?",
+      "retrieved_ids": [
+        23,
+        23,
+        22
+      ],
+      "golden_ids": [
+        23
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.6309297535714575,
+        "IDCG": 1.6309297535714575
+      }
+    },
+    {
+      "question": "What challenges are associated with LLM testing according to the text?",
+      "retrieved_ids": [
+        10,
+        10,
+        8
+      ],
+      "golden_ids": [
+        10
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.6309297535714575,
+        "IDCG": 1.6309297535714575
+      }
+    },
+    {
+      "question": "Which retrieval strategies does the XRAG framework utilize, and what is their purpose?",
+      "retrieved_ids": [
+        11,
+        1,
+        2
+      ],
+      "golden_ids": [
+        3
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0,
+        "em": 0,
+        "mrr": 0.0,
+        "hit1": 0.0,
+        "hit10": 0.0,
+        "MAP": 0.0,
+        "NDCG": 0,
+        "DCG": 0.0,
+        "IDCG": 0.0
+      }
+    },
+    {
+      "question": "What evaluation metric is used to measure the system's ability to recognize unanswerable situations?",
+      "retrieved_ids": [
+        17,
+        18,
+        5
+      ],
+      "golden_ids": [
+        17
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What is the focus of the paper by Ivan Stelmakh and others in EMNLP 2022?",
+      "retrieved_ids": [
+        11,
+        12,
+        13
+      ],
+      "golden_ids": [
+        13
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 0.3333333333333333,
+        "hit1": 0.0,
+        "hit10": 1.0,
+        "MAP": 0.3333333333333333,
+        "NDCG": 0.5,
+        "DCG": 0.5,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What advantage does hybrid retrieval offer?",
+      "retrieved_ids": [
+        17,
+        18,
+        17
+      ],
+      "golden_ids": [
+        18
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 0.5,
+        "hit1": 0.0,
+        "hit10": 1.0,
+        "MAP": 0.5,
+        "NDCG": 0.6309297535714575,
+        "DCG": 0.6309297535714575,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "How is the Contextual Recall metric used in evaluating RAG pipelines?",
+      "retrieved_ids": [
+        21,
+        21,
+        8
+      ],
+      "golden_ids": [
+        21
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.6309297535714575,
+        "IDCG": 1.6309297535714575
+      }
+    },
+    {
+      "question": "Which research was published on SIGIR in 2020, and what is its focus?",
+      "retrieved_ids": [
+        12,
+        11,
+        11
+      ],
+      "golden_ids": [
+        12
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "How does adding complexity to the RAG system affect performance based on the experiments?",
+      "retrieved_ids": [
+        19,
+        18,
+        1
+      ],
+      "golden_ids": [
+        18
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 0.5,
+        "hit1": 0.0,
+        "hit10": 1.0,
+        "MAP": 0.5,
+        "NDCG": 0.6309297535714575,
+        "DCG": 0.6309297535714575,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "How did the retrieval performance vary across different datasets in the benchmark evaluation?",
+      "retrieved_ids": [
+        8,
+        2,
+        9
+      ],
+      "golden_ids": [
+        8
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What function does GPT-3.5 Turbo serve in the described framework?",
+      "retrieved_ids": [
+        14,
+        9,
+        14
+      ],
+      "golden_ids": [
+        14
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 0.9197207891481876,
+        "DCG": 1.5,
+        "IDCG": 1.6309297535714575
+      }
+    },
+    {
+      "question": "What does the symbol '↓' indicate in the given text?",
+      "retrieved_ids": [
+        9,
+        8,
+        8
+      ],
+      "golden_ids": [
+        9
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "How does the performance of the RAG system get affected by noise in document chunks?",
+      "retrieved_ids": [
+        19,
+        18,
+        18
+      ],
+      "golden_ids": [
+        19
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What trade-off does CoVe exhibit despite its high relevance in retrieval?",
+      "retrieved_ids": [
+        14,
+        15,
+        3
+      ],
+      "golden_ids": [
+        15
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 0.5,
+        "hit1": 0.0,
+        "hit10": 1.0,
+        "MAP": 0.5,
+        "NDCG": 0.6309297535714575,
+        "DCG": 0.6309297535714575,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "How does the XRAG framework support the development of RAG systems?",
+      "retrieved_ids": [
+        11,
+        3,
+        1
+      ],
+      "golden_ids": [
+        11
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "Why might the retrieval system face challenges on DropQA according to the text?",
+      "retrieved_ids": [
+        20,
+        8,
+        9
+      ],
+      "golden_ids": [
+        9
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 0.3333333333333333,
+        "hit1": 0.0,
+        "hit10": 1.0,
+        "MAP": 0.3333333333333333,
+        "NDCG": 0.5,
+        "DCG": 0.5,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What features does the XRAG Web UI offer for developers?",
+      "retrieved_ids": [
+        23,
+        22,
+        23
+      ],
+      "golden_ids": [
+        22
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 0.5,
+        "hit1": 0.0,
+        "hit10": 1.0,
+        "MAP": 0.5,
+        "NDCG": 0.6309297535714575,
+        "DCG": 0.6309297535714575,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What is the function of the static evaluation page in XRAG?",
+      "retrieved_ids": [
+        23,
+        22,
+        11
+      ],
+      "golden_ids": [
+        23
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "How does Einstein's theory of relativity impact the function of GPS systems?",
+      "retrieved_ids": [
+        7,
+        7,
+        7
+      ],
+      "golden_ids": [
+        7
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 1.0,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 2.1309297535714578,
+        "IDCG": 2.1309297535714578
+      }
+    },
+    {
+      "question": "What are the different optimization strategies outlined for RAG failures?",
+      "retrieved_ids": [
+        2,
+        16,
+        15
+      ],
+      "golden_ids": [
+        16
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 0.5,
+        "hit1": 0.0,
+        "hit10": 1.0,
+        "MAP": 0.5,
+        "NDCG": 0.6309297535714575,
+        "DCG": 0.6309297535714575,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What are some of the metrics included in the Conventional Retrieval Evaluation?",
+      "retrieved_ids": [
+        5,
+        5,
+        17
+      ],
+      "golden_ids": [
+        5
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.6309297535714575,
+        "IDCG": 1.6309297535714575
+      }
+    },
+    {
+      "question": "What is the purpose of the paper by Yasuto Hoshi and colleagues presented in EMNLP 2023?",
+      "retrieved_ids": [
+        13,
+        12,
+        13
+      ],
+      "golden_ids": [
+        12
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 0.5,
+        "hit1": 0.0,
+        "hit10": 1.0,
+        "MAP": 0.5,
+        "NDCG": 0.6309297535714575,
+        "DCG": 0.6309297535714575,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What challenges do RAG systems face in handling complex document inputs?",
+      "retrieved_ids": [
+        8,
+        6,
+        19
+      ],
+      "golden_ids": [
+        8
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What challenge in the field of RAG systems does the text highlight, and how are ongoing efforts addressing it?",
+      "retrieved_ids": [
+        6,
+        1,
+        2
+      ],
+      "golden_ids": [
+        1
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 0.5,
+        "hit1": 0.0,
+        "hit10": 1.0,
+        "MAP": 0.5,
+        "NDCG": 0.6309297535714575,
+        "DCG": 0.6309297535714575,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What are some limitations of the XRAG toolkit mentioned in the text?",
+      "retrieved_ids": [
+        10,
+        3,
+        11
+      ],
+      "golden_ids": [
+        10
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What is the purpose of constructing a dataset with 20 randomly sampled questions paired with unrelated contexts?",
+      "retrieved_ids": [
+        16,
+        20,
+        20
+      ],
+      "golden_ids": [
+        16
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "How does the text categorize the information about France and China?",
+      "retrieved_ids": [
+        0,
+        11,
+        1
+      ],
+      "golden_ids": [
+        0
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "How does the XRAG evaluator benefit the evaluation process of NLG systems?",
+      "retrieved_ids": [
+        5,
+        11,
+        2
+      ],
+      "golden_ids": [
+        5
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What are the four core components of advanced RAG modules outlined in the study?",
+      "retrieved_ids": [
+        1,
+        2,
+        1
+      ],
+      "golden_ids": [
+        1
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 0.9197207891481876,
+        "DCG": 1.5,
+        "IDCG": 1.6309297535714575
+      }
+    },
+    {
+      "question": "Which cities are mentioned in the text as capitals?",
+      "retrieved_ids": [
+        0,
+        11,
+        22
+      ],
+      "golden_ids": [
+        0
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "How does XRAG facilitate the creation of prompt templates?",
+      "retrieved_ids": [
+        23,
+        22,
+        23
+      ],
+      "golden_ids": [
+        23
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 0.9197207891481876,
+        "DCG": 1.5,
+        "IDCG": 1.6309297535714575
+      }
+    },
+    {
+      "question": "How do the rejection rates of prompt engineering and two-step reasoning compare in scenarios with the correct context?",
+      "retrieved_ids": [
+        17,
+        17,
+        17
+      ],
+      "golden_ids": [
+        17
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 1.0,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 2.1309297535714578,
+        "IDCG": 2.1309297535714578
+      }
+    },
+    {
+      "question": "Why does 'negative refusal' occur in RAG systems, and how does it impact user trust?",
+      "retrieved_ids": [
+        6,
+        17,
+        17
+      ],
+      "golden_ids": [
+        6
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What stages are involved in the analysis of advanced RAG modules?",
+      "retrieved_ids": [
+        2,
+        1,
+        1
+      ],
+      "golden_ids": [
+        2
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What publication discusses the effectiveness of parametric and non-parametric memories in language models?",
+      "retrieved_ids": [
+        13,
+        11,
+        12
+      ],
+      "golden_ids": [
+        13
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "How do rule-based metrics compare to cognitive LLM-based metrics in evaluating performance?",
+      "retrieved_ids": [
+        10,
+        5,
+        5
+      ],
+      "golden_ids": [
+        10
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "From which source did the corpora for the three datasets originate, and how was retrieval consistency ensured?",
+      "retrieved_ids": [
+        19,
+        20,
+        4
+      ],
+      "golden_ids": [
+        19
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "How can developers create query-specific prompt templates in XRAG?",
+      "retrieved_ids": [
+        22,
+        23,
+        23
+      ],
+      "golden_ids": [
+        22
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "Analyze the trend in research as evidenced by the references in the text from the years 2020 to 2024.",
+      "retrieved_ids": [
+        11,
+        11,
+        12
+      ],
+      "golden_ids": [
+        12
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 0.3333333333333333,
+        "hit1": 0.0,
+        "hit10": 1.0,
+        "MAP": 0.3333333333333333,
+        "NDCG": 0.5,
+        "DCG": 0.5,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What is the purpose of the RRFusion retriever in the XRAG framework?",
+      "retrieved_ids": [
+        3,
+        11,
+        1
+      ],
+      "golden_ids": [
+        4
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0,
+        "em": 0,
+        "mrr": 0.0,
+        "hit1": 0.0,
+        "hit10": 0.0,
+        "MAP": 0.0,
+        "NDCG": 0,
+        "DCG": 0.0,
+        "IDCG": 0.0
+      }
+    },
+    {
+      "question": "What is the impact of combining hybrid retrieval with re-ranking in improving retrieval performance?",
+      "retrieved_ids": [
+        17,
+        17,
+        17
+      ],
+      "golden_ids": [
+        17
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 1.0,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 2.1309297535714578,
+        "IDCG": 2.1309297535714578
+      }
+    },
+    {
+      "question": "What are the advanced pre-retrieval prompt engineering modules evaluated in HotpotQA?",
+      "retrieved_ids": [
+        14,
+        14,
+        15
+      ],
+      "golden_ids": [
+        14
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.6309297535714575,
+        "IDCG": 1.6309297535714575
+      }
+    },
+    {
+      "question": "What impact did query rewriting have on complex reasoning tasks according to the experimental results?",
+      "retrieved_ids": [
+        19,
+        19,
+        19
+      ],
+      "golden_ids": [
+        19
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 1.0,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 2.1309297535714578,
+        "IDCG": 2.1309297535714578
+      }
+    },
+    {
+      "question": "What does the Response Validity score measure in LLM-generated text?",
+      "retrieved_ids": [
+        21,
+        5,
+        21
+      ],
+      "golden_ids": [
+        21
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 0.9197207891481876,
+        "DCG": 1.5,
+        "IDCG": 1.6309297535714575
+      }
+    },
+    {
+      "question": "What types of datasets are currently included in the toolkit?",
+      "retrieved_ids": [
+        11,
+        2,
+        10
+      ],
+      "golden_ids": [
+        11
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "Who are the authors of the paper titled 'MAUVE: measuring the gap between neural text and human text using divergence frontiers'?",
+      "retrieved_ids": [
+        13,
+        5,
+        11
+      ],
+      "golden_ids": [
+        13
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What strategies does XRAG use to improve the evaluation of RAG components?",
+      "retrieved_ids": [
+        2,
+        11,
+        1
+      ],
+      "golden_ids": [
+        2
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What type of question-answering scenarios do the benchmark datasets in the XRAG framework address?",
+      "retrieved_ids": [
+        2,
+        11,
+        4
+      ],
+      "golden_ids": [
+        4
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 0.3333333333333333,
+        "hit1": 0.0,
+        "hit10": 1.0,
+        "MAP": 0.3333333333333333,
+        "NDCG": 0.5,
+        "DCG": 0.5,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "What is the capital of France?",
+      "retrieved_ids": [
+        0,
+        11,
+        7
+      ],
+      "golden_ids": [
+        0
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "Why is XRAG introduced according to the text, and what is its purpose?",
+      "retrieved_ids": [
+        11,
+        1,
+        11
+      ],
+      "golden_ids": [
+        1
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 0.5,
+        "hit1": 0.0,
+        "hit10": 1.0,
+        "MAP": 0.5,
+        "NDCG": 0.6309297535714575,
+        "DCG": 0.6309297535714575,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "How do HiParser and StParser perform compared to other retrieval modules?",
+      "retrieved_ids": [
+        15,
+        15,
+        15
+      ],
+      "golden_ids": [
+        15
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 1.0,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 2.1309297535714578,
+        "IDCG": 2.1309297535714578
+      }
+    },
+    {
+      "question": "Which gases make up the majority of Earth's atmosphere?",
+      "retrieved_ids": [
+        7,
+        7,
+        7
+      ],
+      "golden_ids": [
+        7
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 1.0,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 2.1309297535714578,
+        "IDCG": 2.1309297535714578
+      }
+    },
+    {
+      "question": "Which method showed the highest Dp-CRel score in few-shot performance?",
+      "retrieved_ids": [
+        16,
+        15,
+        14
+      ],
+      "golden_ids": [
+        15
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 0.5,
+        "hit1": 0.0,
+        "hit10": 1.0,
+        "MAP": 0.5,
+        "NDCG": 0.6309297535714575,
+        "DCG": 0.6309297535714575,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "Which retrieval datasets are mentioned in relation to the NDCG metric, and how does the retrieval system perform on them?",
+      "retrieved_ids": [
+        9,
+        8,
+        17
+      ],
+      "golden_ids": [
+        9
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.0,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "How do existing RAG toolkits like LangChain and LlamaIndex compare to XRAG in terms of transparency and usability?",
+      "retrieved_ids": [
+        1,
+        2,
+        11
+      ],
+      "golden_ids": [
+        2
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.5,
+        "em": 0,
+        "mrr": 0.5,
+        "hit1": 0.0,
+        "hit10": 1.0,
+        "MAP": 0.5,
+        "NDCG": 0.6309297535714575,
+        "DCG": 0.6309297535714575,
+        "IDCG": 1.0
+      }
+    },
+    {
+      "question": "How does XRAG's postprocessor enhance retrieval accuracy?",
+      "retrieved_ids": [
+        1,
+        1,
+        11
+      ],
+      "golden_ids": [
+        4
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0,
+        "em": 0,
+        "mrr": 0.0,
+        "hit1": 0.0,
+        "hit10": 0.0,
+        "MAP": 0.0,
+        "NDCG": 0,
+        "DCG": 0.0,
+        "IDCG": 0.0
+      }
+    },
+    {
+      "question": "What is the primary function of the protein p53 in cancer prevention?",
+      "retrieved_ids": [
+        7,
+        7,
+        7
+      ],
+      "golden_ids": [
+        7
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 1.0,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 2.1309297535714578,
+        "IDCG": 2.1309297535714578
+      }
+    },
+    {
+      "question": "What is the significance of the DeepEval-Context-Hallucination metric?",
+      "retrieved_ids": [
+        5,
+        21,
+        21
+      ],
+      "golden_ids": [
+        21
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 0.5,
+        "hit1": 0.0,
+        "hit10": 1.0,
+        "MAP": 0.5,
+        "NDCG": 0.6934264036172708,
+        "DCG": 1.1309297535714575,
+        "IDCG": 1.6309297535714575
+      }
+    },
+    {
+      "question": "What unique features does the HotpotQA dataset have, and how do they compare to the features of DropQA?",
+      "retrieved_ids": [
+        20,
+        20,
+        15
+      ],
+      "golden_ids": [
+        20
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 0.6666666666666666,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 1.6309297535714575,
+        "IDCG": 1.6309297535714575
+      }
+    },
+    {
+      "question": "Which optimization strategy achieved the best results in addressing answer absence according to Table 13?",
+      "retrieved_ids": [
+        18,
+        18,
+        18
+      ],
+      "golden_ids": [
+        18
+      ],
+      "metrics": {
+        "n": 0,
+        "F1": 1.0,
+        "em": 0,
+        "mrr": 1.0,
+        "hit1": 1.0,
+        "hit10": 1.0,
+        "MAP": 1.0,
+        "NDCG": 1.0,
+        "DCG": 2.1309297535714578,
+        "IDCG": 2.1309297535714578
+      }
+    }
+  ]
+}

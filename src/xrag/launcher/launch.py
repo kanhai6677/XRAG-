@@ -102,10 +102,12 @@ def build_index(documents, progress_callback=None):
 def build_query_engine(index, hierarchical_storage_context, use_async=False):
     cfg = Config()
     Settings.llm = get_llm(cfg.llm)
+    postprocessors = [get_postprocessor(cfg)]
+    postprocessors = [p for p in postprocessors if p is not None]
     query_engine = RetrieverQueryEngine(
         retriever=get_retriver(cfg.retriever, index, hierarchical_storage_context=hierarchical_storage_context,cfg=cfg),
         response_synthesizer=response_synthesizer(cfg.responce_synthsizer),
-        node_postprocessors=[get_postprocessor(cfg)]
+        node_postprocessors=postprocessors
     )
 
     text_qa_template_str = cfg.text_qa_template_str

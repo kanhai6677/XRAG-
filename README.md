@@ -1,3 +1,5 @@
+> 📊 本仓库的检索评测复现与消融实验见 **[REPORT.md](REPORT.md)**（纯检索基线、chunk/top_k/检索器消融）。
+
 # XRAG: eXamining the Core - Benchmarking Foundational Component Modules in Advanced Retrieval-Augmented Generation
 
 <img src="imgs/logo.png" width="100%" align="center" alt="XRAG">

@@ -1,9 +1,10 @@
 [llm_settings]
-llm = "ollama"
+llm = "openai"
 # openai setting(when llm is openai)
+# 走阿里云百炼 OpenAI 兼容端点；key 不写死，运行时 --override api_key=... 传入
 api_key = "sk-*****"
-api_base = "https://api.deepseek.com/v1"  # https://api.openai.com/v1
-api_name = "deepseek-chat" # gpt-4o deepseek-chat
+api_base = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+api_name = "qwen-plus"
 auth_token = "hf_xxx"
 temperature = 0
 # huggingface setting(when llm is huggingface)
@@ -15,9 +16,11 @@ ollama_request_timeout = 60
 
 
 [embedding_settings]
-embedding_type = "local"  #or huggingface
-embeddings = "BAAI/llm-embedder" # BAAI/llm-embedder BAAI/bge-large-en-v1.5
-embed_batch_size = 16
+embedding_type = "openai"  # local / huggingface / openai(OpenAI 兼容端点)
+embeddings = "text-embedding-v3" # 阿里云百炼 embedding，避免本地下载 HF 模型
+embedding_api_base = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+embedding_api_key = "sk-*****" # 运行时 --override embedding_api_key=... 传入
+embed_batch_size = 10 # DashScope 单批上限 10
 
 
 
@@ -121,7 +124,8 @@ postprocess_rerank = "long_context_reorder"
 
 [query_settings]
 query_transform = "none"
-metrics = ["NLG_chrf", "NLG_meteor", "NLG_wer", "NLG_cer", "NLG_chrf_pp","NLG_perplexity", "NLG_rouge_rouge1", "NLG_rouge_rouge2", "NLG_rouge_rougeL", "NLG_rouge_rougeLsum", "SePer_with_context", "SePer_without_context", "SePer_delta"]
+# 纯检索指标：不调 LLM 判分
+metrics = ["F1", "em", "mrr", "hit1", "hit10", "MAP", "NDCG", "DCG", "IDCG"]
 
 
 [seper]
@@ -175,7 +179,7 @@ retriever_type = "Vector"
 max_classification_retries = 3
 
 [open_rag]
-enabled = true
+enabled = false
 model_name = "shayekh/openrag_llama2_7b_8x135m"
 mode = "adaptive_retrieval"   # adaptive_retrieval / always_retrieve / no_retrieval
 n_docs = 3

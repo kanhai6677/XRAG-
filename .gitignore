@@ -172,3 +172,5 @@ paper.pdf
 config.toml
 WIKI.md
 DEBUG_GUIDE.md
+# 本地向量索引（体积大，可由脚本重建）
+storage-hotpot_qa-openai-*/
