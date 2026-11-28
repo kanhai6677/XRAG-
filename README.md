@@ -1,4 +1,68 @@
-> 📊 本仓库的检索评测复现与消融实验见 **[REPORT.md](REPORT.md)**（纯检索基线、chunk/top_k/检索器消融）。
+# XRAG 纯检索评测：基线、切块与混合检索消融
+
+在 [XRAG](https://github.com/DocAILab/XRAG)（ICDE 2026 的 RAG 组件基准）的检索模块上，搭了一条**只测检索、可复现**的评测流水线，并在 72 道题、24 篇文档上完成 9 组消融实验。
+
+官方 CLI 只遍历 `test_data`（8:1:1 切分后仅 2 条），且走完整 `query_engine`——`LongContextReorder` 与 LLM 合成会改变排序、不可复现。本项目直接调用 retriever，绕开后处理与生成，把“检索质量”单独量出来。
+
+## 结果一览
+
+| 配置 | Hit@1 | Hit@3 | MRR | NDCG | F1 |
+|---|---|---|---|---|---|
+| BM25 / top_k=3 / chunk=128（基线） | 0.7361 | 0.9167 | 0.8171 | 0.8336 | 0.5764 |
+| BM25 / top_k=10 | 0.7361 | 1.0000 | 0.8324 | 0.8197 | 0.2753 |
+| Vector / top_k=3 | 0.6944 | 0.9583 | 0.8148 | 0.8471 | 0.6065 |
+| Vector / top_k=10 | 0.6944 | 1.0000 | 0.8219 | 0.8098 | 0.3295 |
+| **Hybrid（BM25+Vector RRF）/ top_k=3** | **0.7500** | **0.9861** | **0.8588** | **0.8862** | **0.6366** |
+
+四条结论（详见 [REPORT.md](REPORT.md)）：
+
+1. **切块是倒 U 形**：块变小，Hit@3 单调升（0.861 → 0.917 → 0.931），但 Hit@1 / MRR 在 128 见顶；256 所有指标最差。
+2. **top_k 只买覆盖率**：3 → 10 时 Hit@3 从 0.917 到 1.0，Hit@1 完全不动。
+3. **BM25 与向量互补**：MRR 几乎持平，但 21/72 道题结果互换——BM25 赢在专有名词，向量赢在符号与抽象问法。
+4. **RRF 融合把互补变成指标**：Hit@1 0.736 → 0.750，MRR 0.817 → 0.859，且没有让任何一道原本能召回的题掉出前三。
+
+指标口径：`MAP` 在单金标准下恒等于 `MRR`；`em` 是生成指标，检索评测中结构性为 0；`NDCG` / `F1` 随 top_k 变化，**跨 k 不可比**。
+
+## 快速开始
+
+```powershell
+conda activate xrag
+Set-Location <repo>
+$env:DEEPEVAL_TELEMETRY_OPT_OUT="YES"
+
+python eval_full.py                          # 基线
+python eval_full.py --top-k 10               # 改 top_k
+python eval_full.py --chunk-size 64          # 改切块（会新建索引并重新 embed）
+python eval_full.py --skip-doc 0             # 剔除模板垃圾 doc_0 的 3 道题
+python eval_full.py --retriever Vector --top-k 3
+python eval_full.py --fusion --top-k 3       # BM25 + Vector 的 RRF 融合
+```
+
+向量检索需要 embedding key，只从环境变量读取，不写进 `config.toml`：
+
+```powershell
+$env:DASHSCOPE_API_KEY="<your-key>"
+```
+
+结果逐题落在 `results/*.json`，用 [make_report.ipynb](make_report.ipynb) 一键重算 `reports/summary.md` 与三张图。
+
+## 目录
+
+```
+eval_full.py          # 评测主脚本（argparse 调参、逐题明细、JSON 落盘）
+analyze_misses.py     # 漏检归因（只读，加载索引复现失败 case）
+make_report.ipynb     # 汇总表 + 三张图
+results/              # 9 组配置的逐题结果
+reports/              # summary.md / csv / 图
+docs/INTERVIEW.md     # 项目讲稿与常见追问
+REPORT.md             # 完整实验报告
+```
+
+---
+
+## 上游项目：XRAG
+
+> 以下为 [DocAILab/XRAG](https://github.com/DocAILab/XRAG) 的原始 README，本项目在其检索模块基础上做了上述评测与消融。
 
 # XRAG: eXamining the Core - Benchmarking Foundational Component Modules in Advanced Retrieval-Augmented Generation
 
