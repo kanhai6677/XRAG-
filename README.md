@@ -68,6 +68,7 @@ results/              # 全部配置的逐题结果（英文 9 组 + 中文 4 �
 reports/              # summary.md / csv / 图
 tools/gen_zh_qa.py    # 中文语料生成脚本
 docs/INTERVIEW.md     # 项目讲稿与常见追问
+docs/RETROSPECTIVE.md # 项目复盘：结果、15 个坑、方法论、面试故事
 REPORT.md             # 完整实验报告
 ```
 
