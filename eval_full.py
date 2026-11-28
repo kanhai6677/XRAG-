@@ -71,14 +71,66 @@ def main():
     parser.add_argument("--chunk-size", type=int, default=None)
     parser.add_argument("--fusion", action="store_true",
                         help="实验 E：BM25 + Vector 的 RRF 融合")
+    parser.add_argument("--fusion-gate", action="store_true",
+                        help="融合时若某一路最高分为 0 则让该路弃权（中文 BM25 用）")
+    parser.add_argument("--dataset", default=None,
+                        help="数据集名，决定索引目录，如 zh_demo")
+    parser.add_argument("--dataset-path", default=None,
+                        help="本地 QA json 路径")
+    parser.add_argument("--debug-http", action="store_true",
+                        help="打印含非 ASCII 字符的 HTTP 头名（不打印值），用于排查编码错误")
     args = parser.parse_args()
 
     cfg = Config()
+
+    if args.dataset:
+        cfg.dataset = args.dataset
+    if args.dataset_path:
+        cfg.dataset_path = args.dataset_path
+
+    if args.debug_http:
+        import httpx
+        _orig_init = httpx.Headers.__init__
+
+        def _init(self, headers=None, encoding=None):
+            if isinstance(headers, dict):
+                for hk, hv in headers.items():
+                    if isinstance(hv, str) and any(ord(c) > 127 for c in hv):
+                        first = next(i for i, c in enumerate(hv) if ord(c) > 127)
+                        print(f"[HTTP] 非 ASCII 头: {hk} 值长={len(hv)} 首个位置={first} "
+                              f"字符码点=U+{ord(hv[first]):04X}")
+            return _orig_init(self, headers, encoding)
+
+        httpx.Headers.__init__ = _init
+
+        # build_index 内部会重新 Config()，这里顺带看看它实际拿到的 key
+        import xrag.launcher.launch as _launch
+        _orig_cfg_emb = _launch.configure_embedding_model
+
+        def _wrap_emb(c):
+            k = getattr(c, "embedding_api_key", None) or ""
+            bad = [i for i, ch in enumerate(k) if not ch.isascii()]
+            print(f"[debug] build_index 用的 key: 长度={len(k)} 非ASCII位置={bad[:3]}")
+            return _orig_cfg_emb(c)
+
+        _launch.configure_embedding_model = _wrap_emb
 
     # key 只从环境变量读，不写进 config.toml 和代码
     cfg.embedding_api_key = os.environ.get(
         "DASHSCOPE_API_KEY", cfg.embedding_api_key
     )
+
+    # key 检查必须在读环境变量之后：httpx 要求 header 全 ASCII，
+    # 复制 key 带进的中文/全角字符会触发 UnicodeEncodeError
+    raw_key = cfg.embedding_api_key or ""
+    bad = [(i, ch) for i, ch in enumerate(raw_key) if not ch.isascii()]
+    print(f"[key检查] 长度={len(raw_key)} 非ASCII字符={len(bad)}"
+          + (f" 首个位置={bad[0][0]}" if bad else ""))
+    if bad:
+        print("[key检查] 已剔除非 ASCII 字符（多半是复制时带进了中文或全角符号）")
+        cfg.embedding_api_key = "".join(ch for ch in raw_key if ch.isascii())
+    if len(cfg.embedding_api_key) < 20:
+        print("[key检查] 警告：key 长度异常（真实 key 通常 40+ 字符），请检查环境变量")
 
     # 实验 C：只换检索器，索引、语料、题目都不动
     if args.retriever:
@@ -119,10 +171,17 @@ def main():
         final_k = args.top_k or 3
 
         def retrieve(question):
-            return rrf_fuse([bm25_r.retrieve(question),
-                             vec_r.retrieve(question)], final_k)
+            bm25_nodes = bm25_r.retrieve(question)
+            vec_nodes = vec_r.retrieve(question)
+            if args.fusion_gate and (
+                not bm25_nodes or max(n.score for n in bm25_nodes) <= 0
+            ):
+                # 该路全零分 = 全是并列垃圾票，弃权，直接回退 Vector
+                return vec_nodes[:final_k]
+            return rrf_fuse([bm25_nodes, vec_nodes], final_k)
 
-        cfg.retriever = "Hybrid"
+        # 带门槛的融合单独打标，避免和普通 Hybrid 在汇总表里被去重吞掉
+        cfg.retriever = "Hybrid-Gated" if args.fusion_gate else "Hybrid"
     else:
         retriever = get_retriver(
             cfg.retriever, index, hierarchical_storage_context=hsc, cfg=cfg
@@ -181,7 +240,7 @@ def main():
         "BM25": "similarity_top_k_BM25",
         "Vector": "similarity_top_k_VECTOR",
     }
-    if cfg.retriever == "Hybrid":
+    if cfg.retriever in ("Hybrid", "Hybrid-Gated"):
         top_k = args.top_k or 3
     else:
         top_k = getattr(cfg, top_k_map.get(cfg.retriever, ""), None)
@@ -193,9 +252,12 @@ def main():
            for k, v in result.results.items() if k != "n"},
     }
 
+    # 语料标签：英文原始语料仍叫 raw，其它数据集用数据集名区分，避免汇总时串行
+    corpus_tag = "raw" if cfg.dataset == "hotpot_qa" else cfg.dataset
+
     payload = {
         "meta": {
-            "corpus": "raw",  # 删掉 doc_0 之后改成 "clean"
+            "corpus": corpus_tag,  # 删掉 doc_0 之后改成 "clean"
             "skip_doc_ids": sorted(skip_doc_ids),
             "dataset": cfg.dataset,
             "dataset_path": cfg.dataset_path,
@@ -217,7 +279,7 @@ def main():
     os.makedirs("results", exist_ok=True)
     stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     skip_tag = "".join(f"_skip{d}" for d in sorted(skip_doc_ids))
-    out_path = (f"results/raw{skip_tag}_{cfg.retriever}_top{top_k}"
+    out_path = (f"results/{corpus_tag}{skip_tag}_{cfg.retriever}_top{top_k}"
                 f"_chunk{cfg.chunk_size}_{stamp}.json")
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2, default=float)
