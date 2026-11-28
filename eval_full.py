@@ -48,12 +48,29 @@ def collect_rows(ds):
     return rows
 
 
+def rrf_fuse(node_lists, top_k, rrf_k=60):
+    """Reciprocal Rank Fusion：把多路检索结果按 1/(k+rank) 累加后重排。
+
+    同一 chunk 在不同路里出现会累加分数，因此"两路都排得靠前"的块胜出。
+    """
+    scores, store = {}, {}
+    for nodes in node_lists:
+        for rank, n in enumerate(nodes, 1):
+            key = n.node.node_id
+            scores[key] = scores.get(key, 0.0) + 1.0 / (rrf_k + rank)
+            store[key] = n
+    ranked = sorted(scores, key=scores.get, reverse=True)[:top_k]
+    return [store[k] for k in ranked]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--skip-doc", type=int, nargs="*", default=[])
     parser.add_argument("--top-k", type=int, default=None)
     parser.add_argument("--retriever", default=None)
     parser.add_argument("--chunk-size", type=int, default=None)
+    parser.add_argument("--fusion", action="store_true",
+                        help="实验 E：BM25 + Vector 的 RRF 融合")
     args = parser.parse_args()
 
     cfg = Config()
@@ -91,9 +108,26 @@ def main():
         print(f"剔除 doc {sorted(skip_doc_ids)}: {before} -> {len(rows)} 条")
 
     index, hsc = build_index(ds["documents"])
-    retriever = get_retriver(
-        cfg.retriever, index, hierarchical_storage_context=hsc, cfg=cfg
-    )
+
+    if args.fusion:
+        # 两路各取 cand 条候选（默认至少 10），再用 RRF 合并成最终 top_k
+        cand = max(args.top_k or 3, 10)
+        cfg.similarity_top_k_BM25 = cand
+        cfg.similarity_top_k_VECTOR = cand
+        bm25_r = get_retriver("BM25", index, hierarchical_storage_context=hsc, cfg=cfg)
+        vec_r = get_retriver("Vector", index, hierarchical_storage_context=hsc, cfg=cfg)
+        final_k = args.top_k or 3
+
+        def retrieve(question):
+            return rrf_fuse([bm25_r.retrieve(question),
+                             vec_r.retrieve(question)], final_k)
+
+        cfg.retriever = "Hybrid"
+    else:
+        retriever = get_retriver(
+            cfg.retriever, index, hierarchical_storage_context=hsc, cfg=cfg
+        )
+        retrieve = retriever.retrieve
     result = EvaluationResult(metrics=cfg.metrics)
     agent = EvalModelAgent(cfg)
 
@@ -101,7 +135,7 @@ def main():
     total = len(rows)
 
     for i, (question, answer, golden_context, golden_ids) in enumerate(rows, 1):
-        nodes = retriever.retrieve(question)
+        nodes = retrieve(question)
 
         # 保持检索器原始顺序，重复的 id 也是有效信息，不要去重
         ids = [n.node.metadata["id"] for n in nodes]
@@ -147,7 +181,10 @@ def main():
         "BM25": "similarity_top_k_BM25",
         "Vector": "similarity_top_k_VECTOR",
     }
-    top_k = getattr(cfg, top_k_map.get(cfg.retriever, ""), None)
+    if cfg.retriever == "Hybrid":
+        top_k = args.top_k or 3
+    else:
+        top_k = getattr(cfg, top_k_map.get(cfg.retriever, ""), None)
 
     n = result.results.get("n", 0)
     summary = {
