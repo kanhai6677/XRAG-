@@ -112,6 +112,7 @@ k 从 3 到 10，Hit@3 从 0.917 到 1.0、MRR +0.015，但 **Hit@1 一点没动
 ```powershell
 Set-Location C:\Users\66069\Desktop\xrag-eval
 conda activate xrag
+pip install -e .            # 首次
 $env:DEEPEVAL_TELEMETRY_OPT_OUT="YES"
 
 # 基线（BM25 / top_k=3 / chunk=128）

@@ -36,8 +36,10 @@
 ## 快速开始
 
 ```powershell
+conda create -n xrag python=3.11 -y
 conda activate xrag
 Set-Location <repo>
+pip install -e .
 $env:DEEPEVAL_TELEMETRY_OPT_OUT="YES"
 
 python eval_full.py                          # 基线
@@ -48,7 +50,7 @@ python eval_full.py --retriever Vector --top-k 3
 python eval_full.py --fusion --top-k 3       # BM25 + Vector 的 RRF 融合
 ```
 
-向量检索需要 embedding key，只从环境变量读取，不写进 `config.toml`：
+**首次运行需要 embedding key**：本仓库不提交 `storage-*` 索引目录，而索引是建在 `VectorStoreIndex` 上的——即使只跑 BM25，也要先把文档 embed 一遍。已有索引后，BM25 可以完全离线复跑。key 只从环境变量读取，不写进 `config.toml`（仓库里的 `config.toml` 是占位符版本）：
 
 ```powershell
 $env:DASHSCOPE_API_KEY="<your-key>"
@@ -62,8 +64,9 @@ $env:DASHSCOPE_API_KEY="<your-key>"
 eval_full.py          # 评测主脚本（argparse 调参、逐题明细、JSON 落盘）
 analyze_misses.py     # 漏检归因（只读，加载索引复现失败 case）
 make_report.ipynb     # 汇总表 + 三张图
-results/              # 9 组配置的逐题结果
+results/              # 全部配置的逐题结果（英文 9 组 + 中文 4 组）
 reports/              # summary.md / csv / 图
+tools/gen_zh_qa.py    # 中文语料生成脚本
 docs/INTERVIEW.md     # 项目讲稿与常见追问
 REPORT.md             # 完整实验报告
 ```
